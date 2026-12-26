@@ -4,6 +4,8 @@
 
 - [Machine-readable catalog and SHA-256 pins](https://tradesdata.github.io/capability-engines/catalog.json)
 - [Agent instructions](https://tradesdata.github.io/capability-engines/SKILL.md)
+- [MCP client JSON](https://tradesdata.github.io/capability-engines/mcp.json)
+- [Codex configuration snippet](https://tradesdata.github.io/capability-engines/codex.toml)
 - [Install and compare](https://github.com/tradesdata/capability-engines#quick-start)
 - [Private study and control contract](https://github.com/tradesdata/capability-engines/blob/main/engines/README.md)
 - [Offline kit](https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip)

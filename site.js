@@ -17,6 +17,7 @@ function command() {
   el('cmd').textContent = release.commands[launch] + (el('control').checked ? ' --baseline ./baseline.py' : '');
   el('explain').textContent = help[launch] + (el('control').checked ? ' Put a trusted Python control named baseline.py in this directory first.' : '');
   el('feedback').textContent = '';
+  el('configs').hidden = launch !== 'mcp';
   el('copy').textContent = 'Copy command';
 }
 function demo(mode) {

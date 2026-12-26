@@ -28,6 +28,10 @@ uvx --from 'https://github.com/tradesdata/capability-engines/releases/download/v
 
 Use your own baseline with `.ce-0.6.0/bin/capability-engines onboard --baseline ./my_control.py < problem.txt`. Start with this [standalone control](engines/examples/baseline.py). For your own inputs and withheld answers, add `--study ./holdout.json`. See [the buyer protocol](engines/README.md#compare-your-own-workflow). Only run programs you trust. Receipt signatures require `/usr/bin/ssh-keygen` with Ed25519 signing support.
 
+## Connect an MCP client
+
+With uv installed, merge the server entry from [mcp.json](mcp.json) or the [Codex TOML snippet](codex.toml) into your existing settings. Both launch the hash-pinned release through `uvx`. The working directory selects the project. Replace the final dot with an absolute trusted directory when necessary. Keep other server entries intact. Restart your client, request `tools/list`, then call `onboard` with only a `text` field.
+
 ## What you can test
 
 | Engine | Work it does |

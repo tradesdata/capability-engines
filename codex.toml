@@ -1,0 +1,3 @@
+[mcp_servers.capability-engines]
+command = "uvx"
+args = ["--from", "https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14", "capability-engines", "mcp", "--project", "."]

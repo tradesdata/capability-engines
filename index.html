@@ -23,7 +23,7 @@
 <div class="intro"><div class="eyebrow"><span></span> Local Python &amp; MCP <b>v0.6.0</b></div>
 <h1>Keep what beats<br>your baseline.</h1>
 <p>Paste a problem on your machine. Run a blinded comparison, check the signed result and decide whether to switch.</p>
-<div class="actions"><a class="button" href="#start">Run a private trial <span>↓</span></a><a class="text" href="SKILL.md">For coding agents ↗</a></div>
+<div class="actions"><a class="button" href="#start">Run a private trial <span>↓</span></a><a class="text" href="https://github.com/tradesdata/capability-engines/blob/main/SKILL.md">For coding agents ↗</a></div>
 <small>Six engines · No account · $0 charged</small></div>
 <article class="sample" aria-label="Replayed public Flow exercise">
 <div class="sampletop"><div class="label">Flow / Public exercise</div><div class="check">✓ Replayed</div></div>
@@ -42,6 +42,8 @@
 <div class="code"><div class="row"><span id="type">SHELL</span><button id="copy">Copy command</button></div><pre><code id="cmd">python3 -m venv .ce-0.6.0 &amp;&amp; .ce-0.6.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes &#x27;https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14&#x27; &amp;&amp; .ce-0.6.0/bin/capability-engines desk --open</code></pre></div>
 <div class="row options"><label><input id="control" type="checkbox"> Use my own <code>baseline.py</code></label><a href="https://github.com/tradesdata/capability-engines/blob/main/engines/examples/baseline.py">See baseline format ↗</a></div>
 <small id="feedback" role="status"></small>
+<div id="configs" hidden><strong>Already use uv?</strong> Merge the server entry into your existing client settings. Pick the project at launch. The default is the working directory.
+<div class="configlinks"><a href="mcp.json" download>Download MCP JSON ↓</a> <a href="codex.toml" download>Codex TOML ↓</a></div></div>
 <details><summary>Prefer uv or an offline kit?</summary><p>Run the version-pinned tool with uv, or download the verified kit and follow its README.</p><pre><code>uvx --from &#x27;https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14&#x27; capability-engines onboard</code></pre><a href="https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip">Offline ZIP</a> · <a href="SHA256SUMS">SHA-256 checksums</a></details>
 </div></div></section>
 <section class="wrap products" id="products"><div class="label">02 / Choose a task</div><h2>Start with the problem.</h2><p class="lead">Describe it in plain language. The local router suggests up to two engines. A private study can pin the exact one to test.</p>

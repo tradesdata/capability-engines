@@ -5,6 +5,10 @@ description: Compare a local agent workflow with a pinned buyer control, capture
 
 # Capability Engines for agents
 
+## Connect an MCP client
+
+With uv installed, merge the server entry from [mcp.json](mcp.json) or the [Codex TOML snippet](codex.toml) into your existing settings. Both launch the hash-pinned release through `uvx`. The working directory selects the project. Replace the final dot with an absolute trusted directory when necessary. Keep other server entries intact. Restart your client, request `tools/list`, then call `onboard` with only a `text` field.
+
 Read [catalog.json](catalog.json). Confirm version `0.6.0` and revision `ef0f36143d983b9754946974d19351595de9931ae50ddeba248b9392a504f739` with `discover`. Run this in a fresh directory to install the pinned wheel and start the local stdio server.
 
 ```sh
