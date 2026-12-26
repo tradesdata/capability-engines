@@ -42,6 +42,7 @@
       },
       "name": "onboard"
     },
+    "tool_schemas": "https://tradesdata.github.io/capability-engines/ai-catalog.json",
     "tools": [
       "discover",
       "onboard",

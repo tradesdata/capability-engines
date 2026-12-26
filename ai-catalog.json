@@ -1,0 +1,316 @@
+{
+  "authority": false,
+  "catalogUrl": "https://tradesdata.github.io/capability-engines/ai-catalog.json",
+  "catalog_version": "1.0",
+  "checkout_enabled": false,
+  "description": "Buyer-local Python and MCP engines for private evaluation and signed lift receipts.",
+  "entries": [
+    {
+      "description": "List the installed operations and protocol version",
+      "id": "discover",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "discover",
+      "readOnly": true,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Paste a raw problem or log to select and replay a local blinded comparison",
+      "id": "onboard",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "onboard",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Buffer raw thoughts, fold at checkpoints and measure verified impact per wall second",
+      "id": "flow",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "capture",
+            "enum": [
+              "capture",
+              "status",
+              "fold",
+              "ack",
+              "preview",
+              "watch"
+            ],
+            "type": "string"
+          },
+          "batch": {
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "phase": {
+            "enum": [
+              "working",
+              "review",
+              "commit",
+              "checkpoint"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "flow",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Cluster sources, retrieve exact passages, challenge transfers",
+      "id": "research",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "documents": {
+            "type": "array"
+          },
+          "goals": {
+            "type": "object"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "verify": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "goals"
+        ],
+        "type": "object"
+      },
+      "name": "research",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Rank project definitions and isolate local evaluators",
+      "id": "harness",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer"
+          },
+          "query": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "harness",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Rank counterparty passages and verify same-host source hashes without inferring demand",
+      "id": "brief",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "documents": {
+            "type": "array"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "objectives": {
+            "type": "object"
+          },
+          "website": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "website",
+          "documents",
+          "objectives"
+        ],
+        "type": "object"
+      },
+      "name": "brief",
+      "readOnly": true,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Verify offer claims against scoped operator evidence",
+      "id": "craft",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "type": "string"
+          },
+          "brief": {
+            "type": "object"
+          },
+          "draft": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array"
+          },
+          "schedule": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "brief",
+          "facts"
+        ],
+        "type": "object"
+      },
+      "name": "craft",
+      "readOnly": true,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Find a failed premise and replace a measured decision policy",
+      "id": "memory",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "type": "object"
+      },
+      "name": "memory",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Separate readiness, commitments, cash and obligations",
+      "id": "business",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array"
+          },
+          "schedule": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "type": "object"
+      },
+      "name": "business",
+      "readOnly": true,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Check the buyer cap against the seller's net minimum",
+      "id": "reserve",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "bid_micros": {
+            "type": "integer"
+          },
+          "buyer": {
+            "type": "string"
+          },
+          "cap_micros": {
+            "type": "integer"
+          },
+          "commission_bps": {
+            "type": "integer"
+          },
+          "family_size": {
+            "type": "integer"
+          },
+          "floor_micros": {
+            "type": "integer"
+          },
+          "minimum_gain_bps": {
+            "type": "integer"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "seller": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "seller",
+          "buyer",
+          "revision",
+          "floor_micros",
+          "bid_micros",
+          "cap_micros"
+        ],
+        "type": "object"
+      },
+      "name": "reserve",
+      "readOnly": true,
+      "transport": "local_stdio_mcp"
+    }
+  ],
+  "name": "Capability Engines",
+  "namespace": "io.github.tradesdata/capability-engines",
+  "origin": "https://tradesdata.github.io",
+  "revision": "ef0f36143d983b9754946974d19351595de9931ae50ddeba248b9392a504f739",
+  "schema": "sep2127.ai_catalog.v1",
+  "send": false,
+  "spend": false,
+  "version": "0.6.0"
+}

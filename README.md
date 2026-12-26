@@ -1,6 +1,6 @@
 # Capability Engines
 
-[Private trial](https://tradesdata.github.io/capability-engines/) · [Agent instructions](SKILL.md) · [Catalog](catalog.json) · [Full guide](engines/README.md) · [Offline kit](https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip)
+[Private trial](https://tradesdata.github.io/capability-engines/) · [Agent instructions](SKILL.md) · [Catalog](catalog.json) · [MCP tool schemas](ai-catalog.json) · [Full guide](engines/README.md) · [Offline kit](https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip)
 
 Paste a problem, run the installed tool against a baseline and keep a signed comparison. The app runs locally. No account, API key or checkout required.
 
