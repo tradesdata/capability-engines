@@ -1,0 +1,13 @@
+# Capability Engines 0.6.0
+
+> Six offline Python and MCP tools. Run a buyer-local blinded trial before adoption.
+
+- [Machine-readable catalog and SHA-256 pins](https://tradesdata.github.io/capability-engines/catalog.json)
+- [Agent instructions](https://tradesdata.github.io/capability-engines/SKILL.md)
+- [Install and compare](https://github.com/tradesdata/capability-engines#quick-start)
+- [Private study and control contract](https://github.com/tradesdata/capability-engines/blob/main/engines/README.md)
+- [Offline kit](https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip)
+
+Use onboard with raw text, or flow to queue a thought. Never upload raw input.
+The local Ed25519 signer has no purchase authority. A tie or loss evicts at zero cost.
+Checkout is disabled. Public exercises cannot establish private buyer performance.
