@@ -1,0 +1,7 @@
+Package {
+    name: "lift"
+    toolchain: "0.0.23"
+    caps: []
+    ffi: Ffi { symbols: ["evaluate", "eligible"] }
+    test_deps: [Dep { name: "verify", source: .Blood, caps: [] }]
+}

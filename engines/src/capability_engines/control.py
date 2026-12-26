@@ -11,6 +11,16 @@ def words(text):
 
 def apply(op, item):
     args = item["args"]
+    if op == "context-vault-o1":
+        recent = dict(list(args["records"].items())[-4:])
+        return {"values": {k: recent.get(k) for k in args["keys"]}}
+    if op == "softwarp-scheduler":
+        return {"tail_served": 0 if args["priority"] else args["steps"]}
+    if op == "prospective-velocity-mpc":
+        return {"selected": max(args["actions"], key=lambda a: a["gain"])["tool_name"]}
+    if op == "resilient-fast-browser-cdp":
+        # Lightweight-only dispatch, without escalation.
+        return {"backend": "blood-browser"}
     if op == "flow":
         # An immediate inbox forwards each incoming message as it arrives.
         return {"deliver": args["notes"]}

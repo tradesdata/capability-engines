@@ -1,8 +1,101 @@
 {
+  "attach": "uvx --from 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' capability-engines mcp --project .",
+  "benchmarks": {
+    "business": {
+      "baseline": 2,
+      "candidate": 8,
+      "cases": 8,
+      "lift_bps": 7500,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "context-vault-o1": {
+      "baseline": 2,
+      "candidate": 8,
+      "cases": 8,
+      "lift_bps": 7500,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "craft": {
+      "baseline": 1,
+      "candidate": 8,
+      "cases": 8,
+      "lift_bps": 8750,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "flow": {
+      "baseline": 2,
+      "candidate": 10,
+      "cases": 10,
+      "lift_bps": 8000,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "harness": {
+      "baseline": 0,
+      "candidate": 8,
+      "cases": 8,
+      "lift_bps": 10000,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "memory": {
+      "baseline": 8,
+      "candidate": 16,
+      "cases": 16,
+      "lift_bps": 5000,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "prospective-velocity-mpc": {
+      "baseline": 4,
+      "candidate": 7,
+      "cases": 7,
+      "lift_bps": 4285,
+      "offer_micros": 0,
+      "paid_micros": 0,
+      "status": "insufficient_evidence"
+    },
+    "research": {
+      "baseline": 8,
+      "candidate": 8,
+      "cases": 8,
+      "lift_bps": 0,
+      "offer_micros": 0,
+      "paid_micros": 0,
+      "status": "evicted"
+    },
+    "resilient-fast-browser-cdp": {
+      "baseline": 4,
+      "candidate": 12,
+      "cases": 12,
+      "lift_bps": 6666,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    },
+    "softwarp-scheduler": {
+      "baseline": 0,
+      "candidate": 8,
+      "cases": 8,
+      "lift_bps": 10000,
+      "offer_micros": 100000,
+      "paid_micros": 0,
+      "status": "verified_lift"
+    }
+  },
   "commands": {
-    "cli": "python3 -m venv .ce-0.6.0 && .ce-0.6.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14' && .ce-0.6.0/bin/capability-engines onboard",
-    "desk": "python3 -m venv .ce-0.6.0 && .ce-0.6.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14' && .ce-0.6.0/bin/capability-engines desk --open",
-    "mcp": "python3 -m venv .ce-0.6.0 && .ce-0.6.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14' && .ce-0.6.0/bin/capability-engines mcp --project ."
+    "cli": "python3 -m venv .ce-0.7.0 && .ce-0.7.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' && .ce-0.7.0/bin/capability-engines onboard",
+    "desk": "python3 -m venv .ce-0.7.0 && .ce-0.7.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' && .ce-0.7.0/bin/capability-engines desk --open",
+    "mcp": "python3 -m venv .ce-0.7.0 && .ce-0.7.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' && .ce-0.7.0/bin/capability-engines mcp --project ."
   },
   "examples": {
     "tie": {
@@ -26,7 +119,7 @@
   },
   "examples_scope": "public behavioral checks only",
   "homepage": "https://tradesdata.github.io/capability-engines/",
-  "install": "python3 -m venv .ce-0.6.0 && .ce-0.6.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14'",
+  "install": "python3 -m venv .ce-0.7.0 && .ce-0.7.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292'",
   "mcp": {
     "args": [
       "mcp",
@@ -35,7 +128,7 @@
     ],
     "client_config": "https://tradesdata.github.io/capability-engines/mcp.json",
     "codex_config": "https://tradesdata.github.io/capability-engines/codex.toml",
-    "command": ".ce-0.6.0/bin/capability-engines",
+    "command": ".ce-0.7.0/bin/capability-engines",
     "intake": {
       "arguments": {
         "text": "<raw problem or log>"
@@ -44,6 +137,11 @@
     },
     "tool_schemas": "https://tradesdata.github.io/capability-engines/ai-catalog.json",
     "tools": [
+      "credits",
+      "resilient-fast-browser-cdp",
+      "context-vault-o1",
+      "softwarp-scheduler",
+      "prospective-velocity-mpc",
       "discover",
       "onboard",
       "flow",
@@ -59,8 +157,8 @@
   },
   "name": "capability-engines",
   "offline": {
-    "sha256": "45147de4b9f20f6cbe0141c3567b842340760094a2e5573eb8258bd7f8f76420",
-    "url": "https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip"
+    "sha256": "36078672c3b6c65b24e303307801720b41851ee755f788d6337b5d5e36eccc8d",
+    "url": "https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability-engines-0.7.0.zip"
   },
   "payments": {
     "authorized": false,
@@ -85,11 +183,15 @@
   ],
   "products": {
     "business": "Separate readiness, commitments, cash and obligations",
+    "context-vault-o1": "Recover exact keyed context across compaction with a deterministic Ribbon index, pinned SHA-256 and read-only mmap. Missing keys return null.",
     "craft": "Verify offer claims against scoped operator evidence",
     "flow": "Buffer raw thoughts, fold at checkpoints and measure verified impact per wall second",
     "harness": "Rank project definitions and isolate local evaluators",
     "memory": "Find a failed premise and replace a measured decision policy",
-    "research": "Cluster sources, retrieve exact passages, challenge transfers"
+    "prospective-velocity-mpc": "Price latency and tokens from observed PostToolUse pulses. Rank one action per tool by expected verified gain per second and replan after each tool. Supply optional advisory rates in micros per million tokens.",
+    "research": "Cluster sources, retrieve exact passages, challenge transfers",
+    "resilient-fast-browser-cdp": "Read the operator-pinned loopback page over CDP. Use blood-browser for static HTML and Chromium for JS, TLS or a failed readiness check.",
+    "softwarp-scheduler": "Feistel-shuffle recurring jobs within two priority tiers. Keep unique IDs across both tiers, up to 2328 total. A backlogged tail receives at least one dispatch in every 20. Packed state is 9340 bytes."
   },
   "repository": "https://github.com/tradesdata/capability-engines",
   "requires": [
@@ -97,11 +199,11 @@
     "venv",
     "OpenSSH ssh-keygen with Ed25519 signing"
   ],
-  "revision": "ef0f36143d983b9754946974d19351595de9931ae50ddeba248b9392a504f739",
-  "uv": "uvx --from 'https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14' capability-engines onboard",
-  "version": "0.6.0",
+  "revision": "3946e2c20919e8c1853b871e9b664a026abe88384fbd4377b6379ccee3a3fefc",
+  "uv": "uvx --from 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' capability-engines onboard",
+  "version": "0.7.0",
   "wheel": {
-    "sha256": "c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14",
-    "url": "https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl"
+    "sha256": "f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292",
+    "url": "https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl"
   }
 }

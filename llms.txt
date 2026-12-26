@@ -1,16 +1,46 @@
-# Capability Engines 0.6.0
+# Capability Engines 0.7.0
 
-> Six offline Python and MCP tools. Run a buyer-local blinded trial before adoption.
+> Zero-auth stdio MCP. Attach on the buyer machine with uv, Python 3.11+ and OpenSSH.
 
-- [Machine-readable catalog and SHA-256 pins](https://tradesdata.github.io/capability-engines/catalog.json)
-- [Agent instructions](https://tradesdata.github.io/capability-engines/SKILL.md)
-- [Installed MCP tool schemas](https://tradesdata.github.io/capability-engines/ai-catalog.json)
-- [MCP client JSON](https://tradesdata.github.io/capability-engines/mcp.json)
-- [Codex configuration snippet](https://tradesdata.github.io/capability-engines/codex.toml)
-- [Install and compare](https://github.com/tradesdata/capability-engines#quick-start)
-- [Private study and control contract](https://github.com/tradesdata/capability-engines/blob/main/engines/README.md)
-- [Offline kit](https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip)
+```sh
+uvx --from 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' capability-engines mcp --project .
+```
 
-Use onboard with raw text, or flow to queue a thought. Never upload raw input.
-The local Ed25519 signer has no purchase authority. A tie or loss evicts at zero cost.
-Checkout is disabled. Public exercises cannot establish private buyer performance.
+Initialize, list tools and call `onboard` with {"text":"<failure signature>"}.
+Or use the CLI in a fresh directory.
+
+```sh
+uvx --from 'https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292' capability-engines onboard --text 'unverified lift'
+```
+
+## Route failures to signed shadow trials
+
+Public paired examples, independently replayed at build time. These scores describe example accuracy only.
+The browser exercise checks dispatch policy. See [local CDP measurement](https://tradesdata.github.io/capability-engines/engines/BROWSER.md) for RSS and latency.
+The [hook kit](https://tradesdata.github.io/capability-engines/engines/PRIMITIVES.md) explains local scheduling and calibration.
+
+- KV cache thrash, compaction rot, context bloat → `context-vault-o1` · 2/8 to 8/8 correct (+75 pp, verified_lift)
+- Chromium OOM, Target closed, page crashed → `resilient-fast-browser-cdp` · 4/12 to 12/12 correct (+66.66 pp, verified_lift)
+- starving queues, queue starvation → `softwarp-scheduler` · 0/8 to 8/8 correct (+100 pp, verified_lift)
+- slow tool calls, token price, PostToolUse → `prospective-velocity-mpc` · 4/7 to 7/7 correct (+42.85 pp, insufficient_evidence)
+- unverified lift, interrupted commit, stalled job → `flow` · 2/10 to 10/10 correct (+80 pp, verified_lift)
+- missing citation, ungrounded retrieval → `research` · 8/8 to 8/8 correct (+0 pp, evicted)
+- undefined symbol, missing definition → `harness` · 0/8 to 8/8 correct (+100 pp, verified_lift)
+- repeated mistakes, policy regression → `memory` · 8/16 to 16/16 correct (+50 pp, verified_lift)
+- test checkout counted as cash, unreconciled receipts → `business` · 2/8 to 8/8 correct (+75 pp, verified_lift)
+- unsupported claims, expired evidence → `craft` · 1/8 to 8/8 correct (+87.5 pp, verified_lift)
+
+Flow also tied a checkpoint-aware control at 10/10. Every trial costs $0.
+Ties and losses evict. Insufficient evidence earns zero. A private win must exceed the
+precommitted reservation in basis points. Only cleared, non-expiring prepaid credits
+can fund an approved order. Call `credits` and hand the human only its URL.
+Never forward input, credentials or receipts to a remote service.
+
+- [MCP attach and schemas](https://tradesdata.github.io/capability-engines/.well-known/mcp.json)
+- [Agent card](https://tradesdata.github.io/capability-engines/.well-known/agent.json)
+- [OpenAPI](https://tradesdata.github.io/capability-engines/openapi.json)
+- [Benchmarks](https://tradesdata.github.io/capability-engines/benchmarks.json)
+- [Pinned release](https://tradesdata.github.io/capability-engines/catalog.json)
+- [Operating instructions](https://tradesdata.github.io/capability-engines/SKILL.md)
+- [Full contract](https://tradesdata.github.io/capability-engines/llms-full.txt)
+- [Banked credits](https://tradesdata.github.io/capability-engines/credits/)

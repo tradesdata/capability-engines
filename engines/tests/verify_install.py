@@ -14,6 +14,11 @@ from tempfile import TemporaryDirectory
 MODULES = {
     "__init__",
     "business",
+    "browser_cdp",
+    "credits",
+    "scheduler",
+    "vault",
+    "velocity",
     "cli",
     "ensemble",
     "harness",
@@ -106,7 +111,8 @@ def prove(wheel):
             raise ValueError("changed wheel after inspection")
         source = Path(__file__).with_name("test_portable.py")
         shutil.copyfile(source, root / source.name)
-        shutil.copyfile(source.with_name("test_flow.py"), root / "test_flow.py")
+        for name in ("test_flow.py", "test_primitives.py"):
+            shutil.copyfile(source.with_name(name), root / name)
         shutil.copyfile(
             source.parent.parent / "examples" / "baseline.py", root / "baseline.py"
         )
@@ -165,6 +171,7 @@ def prove(wheel):
             raise RuntimeError("incomplete installation")
         run(py, "-IB", str(root / source.name), "-v")
         run(py, "-IB", str(root / "test_flow.py"), "-v")
+        run(py, "-IB", str(root / "test_primitives.py"), "-v")
         run(py, "-IB", str(root / "trial.py"))
         if list(project.iterdir()):
             raise RuntimeError("unrequested write in caller working directory")
@@ -189,6 +196,10 @@ def bundle(wheel, destination):
         "tests/test_portable.py",
         "tests/test_flow.py",
         "tests/verify_corpus.py",
+        "tests/test_primitives.py",
+        "tests/test_browser_cdp.py",
+        "PRIMITIVES.md",
+        "BROWSER.md",
     ):
         path = root / name
         if not path.is_file() or path.resolve() != path:

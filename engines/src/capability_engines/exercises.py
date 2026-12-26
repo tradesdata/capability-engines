@@ -6,6 +6,10 @@ import re
 from hashlib import sha256
 
 SELECTORS = {
+    "context-vault-o1": ["values"],
+    "softwarp-scheduler": ["tail_served"],
+    "prospective-velocity-mpc": ["selected"],
+    "resilient-fast-browser-cdp": ["backend"],
     "flow": ["deliver"],
     "research": ["groups", 0, "witnesses", 0, "id"],
     "harness": ["matches", 0, "path"],
@@ -184,7 +188,46 @@ def craft(text):
         )
 
 
+def context(text):
+    # Retrieve a pinned item after more than four newer writes.
+    for i in range(8):
+        records = {f"k{n}": f"observation {i + n}" for n in range(10)}
+        key = f"k{i}"
+        yield case(dict(records=records, keys=[key]), {key: records[key]})
+
+
+def schedule(text):
+    for i in range(1, 9):
+        yield case(dict(priority=[0], tail=[i], steps=20 * i), i)
+
+
+def velocity(text):
+    for i in range(1, 9):
+        events = [
+            dict(tool_name=name, duration_ms=ms, input_tokens=20, output_tokens=4)
+            for name, ms in (("fast", 100 * i), ("slow", 1000))
+        ]
+        # At i=4 both rates equal five. Avoid scoring an arbitrary tie-break.
+        if i != 4:
+            actions = [dict(tool_name="fast", gain=2), dict(tool_name="slow", gain=5)]
+            yield case(
+                dict(observations=events, actions=actions), "fast" if i < 4 else "slow"
+            )
+
+
+def browser(text):
+    for i in range(4):
+        host = f"127.0.0.1:{8000 + i}/"
+        yield case(dict(url="http://" + host), "blood-browser")
+        yield case(dict(url="http://" + host, requires_js=True), "chromium")
+        yield case(dict(url="https://" + host), "chromium")
+
+
 GENERATE = {
+    "context-vault-o1": context,
+    "softwarp-scheduler": schedule,
+    "prospective-velocity-mpc": velocity,
+    "resilient-fast-browser-cdp": browser,
     "flow": flow,
     "research": research,
     "harness": harness,

@@ -14,10 +14,16 @@ import subprocess
 import sys
 from hashlib import sha256
 
+from . import browser_cdp, scheduler, vault, velocity
 from .business import cents, require, token
 from .ensemble import blinded_pair
 
+PACKS = {
+    module.PACK["name"]: module for module in (browser_cdp, vault, scheduler, velocity)
+}
+
 OPERATIONS = {
+    **{name: module.PACK["description"] for name, module in PACKS.items()},
     "research": "Cluster sources, retrieve exact passages, challenge transfers",
     "harness": "Rank project definitions and isolate local evaluators",
     "memory": "Find a failed premise and replace a measured decision policy",
@@ -47,6 +53,7 @@ def reserve(
     cap_micros,
     *,
     minimum_gain_bps=1,
+    reservation_bps=0,
     commission_bps=0,
     family_size=1,
 ):
@@ -55,6 +62,10 @@ def reserve(
     require(
         type(minimum_gain_bps) is int and 1 <= minimum_gain_bps <= 10000,
         "invalid gain threshold",
+    )
+    require(
+        type(reservation_bps) is int and 0 <= reservation_bps <= 10000,
+        "invalid opportunity cost",
     )
     floor, bid, cap = map(cents, (floor_micros, bid_micros, cap_micros))
     require(
@@ -80,6 +91,8 @@ def reserve(
         minimum_gain_bps=minimum_gain_bps,
     )
     # Preserve old zero-fee, single-comparison reservation digests.
+    if reservation_bps:
+        payload["reservation_bps"] = reservation_bps
     if commission_bps:
         payload["commission_bps"] = commission_bps
     if family_size > 1:
@@ -173,7 +186,7 @@ def outcome(terms, wins, losses, both, neither):
     )
     gain = (wins - losses) * 10000 // sum(counts)
     probability = signed_tail(wins, losses)
-    if wins <= losses:
+    if wins <= losses or gain <= terms.get("reservation_bps", 0):
         result = "evicted"
     elif (
         gain < terms["minimum_gain_bps"]

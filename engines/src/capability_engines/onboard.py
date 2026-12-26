@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import exercises, flow, receipts, shadow, trials
+from . import credits, exercises, flow, receipts, shadow, trials
 from .business import require
 from .harness import atomic
 from .memory import exclusive
@@ -17,8 +17,20 @@ from .memory import exclusive
 # Scoring counts distinct cues, not repetitions in a long log. Nothing in a
 # description can specify an executable, project path, quote, label or approval.
 CUES = {
+    "context-vault-o1": (
+        r"kv[ -]?cache thrash|compaction rot|context bloat|context overflow|context[ -]vault",
+    ),
+    "resilient-fast-browser-cdp": (
+        r"chromium oom|browser (?:oom|crash)|target closed|page crashed|browser-cdp",
+    ),
+    "softwarp-scheduler": (
+        r"starving queues?|queue starvation|tail starvation|softwarp",
+    ),
+    "prospective-velocity-mpc": (
+        r"prospective velocity|token price|slow tool calls|posttooluse",
+    ),
     "flow": (
-        r"flow[ -]?state|\bflow\b|\bl0\b",
+        r"unverified lift|flow[ -]?state|\bflow\b|\bl0\b",
         r"interrupt|distract|derail|context switch",
         r"\b(?:thoughts?|ideas?|notes?|focus|brain dump|inbox)\b",
         r"\bcommits?\b|checkpoint",
@@ -65,7 +77,7 @@ def route(text):
         for name, patterns in CUES.items()
     }
     ranked = sorted(scores, key=scores.get, reverse=True)
-    top = ranked[0]
+    top = ranked[0] if any(scores.values()) else "flow"
     selected = [top]
     if scores[ranked[1]] >= max(2, scores[top] - 1):
         selected.append(ranked[1])
@@ -130,6 +142,7 @@ def offer(project, operation, text, family, scope, deadline):
                 "cap_micros",
                 "commission_bps",
                 "minimum_gain_bps",
+                "reservation_bps",
                 "family_size",
             }
             and terms.get("family_size", 1) >= family,
@@ -287,6 +300,8 @@ def run(project, text):
             )
             break
     return dict(
+        # A trial response must never leak a private, buyer-specific payment session.
+        credits=credits.handoff(),
         intake=capture,
         routing=routing,
         compared=[row["operation"] for row in results],

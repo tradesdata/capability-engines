@@ -16,10 +16,12 @@ from .business import public_brief, require, roadmap, token, verify_offer
 from .ensemble import Endpoint, isolated, propose, review
 from .research import Document, Topics, hash_text, select_passage
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 DESCRIPTIONS = {
     "discover": "List the installed operations and protocol version",
     **trials.OPERATIONS,
+    "credits": "Return one human link for prepaid, non-expiring credits. No spend or sending.",
+    "benchmark": "Run a local frontier benchmark by engine name",
     "desk": "Serve a single private trial on a one-use loopback page",
     "onboard": "Paste a raw problem or log to select and replay a local blinded comparison",
     "capture": "Buffer raw text immediately for the agent's next safe checkpoint",
@@ -43,6 +45,14 @@ DESCRIPTIONS = {
 # An agent cannot open a file by supplying a path in a tool message. Both
 # the workspace and local model endpoints must be selected at server launch.
 MCP_TOOLS = {
+    "credits": ({}, []),
+    **{
+        k: (
+            m.PACK["inputSchema"]["properties"],
+            m.PACK["inputSchema"].get("required", []),
+        )
+        for k, m in trials.PACKS.items()
+    },
     "discover": ({}, []),
     "onboard": ({"text": "string"}, ["text"]),
     "flow": (
@@ -109,6 +119,7 @@ MCP_TOOLS = {
             "bid_micros": "integer",
             "cap_micros": "integer",
             "minimum_gain_bps": "integer",
+            "reservation_bps": "integer",
             "commission_bps": "integer",
             "family_size": "integer",
         },
@@ -257,6 +268,8 @@ class Project:
         *,
         baseline=None,
         study=None,
+        checkout=None,
+        issuers=None,
         seconds=45,
         watch_plan=None,
     ):
@@ -271,6 +284,13 @@ class Project:
         self.watch_plan = watch_plan
         require(0.25 <= seconds <= 50, "choose a trial budget of 0.25 to 50 seconds")
         self.seconds = seconds
+        self.checkout = checkout
+        self.issuers = issuers
+
+    def credits(self):
+        from .credits import handoff
+
+        return handoff(self.checkout, self.issuers)
 
     def local(self):
         self.state.mkdir(mode=0o700, exist_ok=True)
@@ -301,12 +321,21 @@ class Project:
                 revision=shadow.revision(),
                 tools=DESCRIPTIONS,
                 products=trials.OPERATIONS,
+                frontier=[m.PACK for m in trials.PACKS.values()],
                 mcp_tools=list(MCP_TOOLS),
                 payments=receipts.rails(),
                 local=True,
                 spend=False,
                 send=False,
             )
+        if operation == "credits":
+            require(not req, "no agent parameters")
+            return self.credits()
+        if operation == "benchmark":
+            require(set(req) == {"engine"}, "choose one local engine")
+            return trials.PACKS[req["engine"]].benchmark()
+        if operation in trials.PACKS:
+            return trials.PACKS[operation].run(req)
         if operation == "rails":
             return receipts.rails(**req)
         if operation in ("verify", "intent"):
@@ -375,8 +404,19 @@ class Project:
 
 
 def schema(name):
+    if name in trials.PACKS:
+        pack = trials.PACKS[name].PACK
+        return {k: pack[k] for k in ("name", "description", "inputSchema")}
     fields, required = MCP_TOOLS[name]
     props = {k: {"type": v} for k, v in fields.items()}
+    if name == "reserve":
+        props["operation"]["enum"] = list(trials.OPERATIONS)
+        props["reservation_bps"].update(
+            minimum=0,
+            maximum=10000,
+            default=0,
+            description="Net gain must strictly exceed this precommitted opportunity cost",
+        )
     if name == "flow":
         actions = ["capture", "status", "fold", "ack", "preview", "watch"]
         props["action"].update(enum=actions, default="capture")
@@ -429,6 +469,7 @@ def rpc(project, msg):
     except (
         TypeError,
         ValueError,
+        ImportError,
         OSError,
         KeyError,
         IndexError,
@@ -541,6 +582,9 @@ def main():
     ap.add_argument("operation", choices=[*DESCRIPTIONS, "mcp"])
     ap.add_argument("--project", default=".")
     ap.add_argument(
+        "--checkout", type=Path, help="Private operator-approved checkout bundle"
+    )
+    ap.add_argument(
         "--open",
         action="store_true",
         help="Open the single-use local trial page in your browser",
@@ -567,7 +611,7 @@ def main():
         help="Trusted, interruptible job and pass/fail probes",
     )
     ap.add_argument(
-        "--issuers", type=Path, help="Public issuer map for a local rails check"
+        "--issuers", type=Path, help="Public issuer map for rails or approved checkout"
     )
     ap.add_argument(
         "--seconds", type=float, default=45, help="Total onboarding budget, 0.25 to 50"
@@ -607,7 +651,14 @@ def main():
             (args.pin is not None) == (op in ("verify", "adopt", "intent")),
             "explicit trusted pin required",
         )
-        require(not args.issuers or op == "rails", "unexpected issuer configuration")
+        if args.checkout:
+            require(
+                args.issuers and op in ("credits", "mcp"), "checkout needs issuer pins"
+            )
+        else:
+            require(
+                not args.issuers or op == "rails", "unexpected issuer configuration"
+            )
         require(
             not args.watch_plan or op in ("watch", "flow", "mcp", "use"),
             "unexpected job plan",
@@ -630,6 +681,8 @@ def main():
             [endpoint(x) for x in args.builder],
             endpoint(args.judge) if args.judge else None,
             args.parquet,
+            checkout=read_local(args.checkout) if args.checkout else None,
+            issuers=read_local(args.issuers) if args.checkout else None,
             baseline=args.baseline,
             study=read_local(args.study) if args.study else None,
             watch_plan=watch.plan(read_local(args.watch_plan))
@@ -661,7 +714,7 @@ def main():
                 else sys.stdin.buffer.read(flow.MAX_TEXT + 1).decode()
             )
             data = {"text": text}
-        elif op in ("discover", "watch", "identity"):
+        elif op in ("discover", "watch", "identity", "credits"):
             data = {}
         elif op == "rails":
             data = {"pins": read_local(args.issuers) if args.issuers else None}
@@ -683,6 +736,7 @@ def main():
             return 3
     except (
         ValueError,
+        ImportError,
         TypeError,
         KeyError,
         OSError,

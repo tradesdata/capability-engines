@@ -1,10 +1,10 @@
 # Capability Engines
 
-[Install the public release in one command](https://github.com/tradesdata/capability-engines#quick-start). Six local products run on macOS and Linux with Python 3.11 or later. The base wheel needs no Python dependencies. Signed onboarding requires OpenSSH with Ed25519 signing support at /usr/bin/ssh-keygen. No account, payment credential or database is needed.
+[Install the public release in one command](https://github.com/tradesdata/capability-engines#quick-start). Ten local products run on macOS and Linux with Python 3.11 or later. The base wheel needs no Python dependencies. Signed onboarding requires OpenSSH with Ed25519 signing support at /usr/bin/ssh-keygen. No account, payment credential or database is needed.
 
 ## Install and discover
 
-If you received an archive, extract it, enter that directory and run the commands below. From a source checkout, run `uv build --wheel engines --out-dir engines` first, then enter `engines`. The final command builds another offline environment, checks the release contents and exercises all six products against a separate baseline in a fresh project.
+If you received an archive, extract it, enter that directory and run the commands below. From a source checkout, run `uv build --wheel engines --out-dir engines` first, then enter `engines`. The final command builds another offline environment, checks the release contents and exercises the core products against a separate baseline in a fresh project.
 
 ```sh
 python3 -m venv .venv
@@ -108,11 +108,21 @@ Verification checks an OpenSSH Ed25519 signature in the `capability-engines.lift
 
 `adopt` is explicit and local. It enables `use` for the latest winning receipt in this workspace. A tie, regression or insufficient evidence evicts the candidate at $0 and withdraws a previously adopted route in that comparison scope or a weaker one. Public exercises cannot replace an adopted buyer holdout without a deliberate new adoption. Direct engine commands remain available for testing.
 
-### Commercial configuration
+## Frontier engines and signed benchmarks
 
-There is no live public checkout. `rails --issuers ./issuers.json` checks the shape of an operator-supplied public key map. It requires five distinct raw Ed25519 public keys encoded as 64 lowercase hex characters, one each for `admin`, `acceptance`, `collection`, `provider` and `reconciliation`. Do not put secret keys here. Valid pins alone establish neither identity nor funding. The CLI has no merchant credentials, payment dispatch or order submission capability.
+[Context, scheduling and velocity](PRIMITIVES.md) includes a PostToolUse hook, persisted data formats and comparison protocols. [Browser setup](BROWSER.md) covers a trusted, self-contained page and the offline render benchmark. The browser shadow scores dispatch only. Run a benchmark with `echo '{"engine":"context-vault-o1"}' | capability-engines benchmark`, replacing the name for any of the four engines. Use `onboard --text 'KV cache thrash'`, `'Chromium OOM'`, `'starving queues'` or `'slow tool calls'` for replayed, signed policy checks.
 
-For a commercial evaluation, obtain the grant and agreed terms from the operator before testing. Supply `terms` in the private study with opaque 64-hex `buyer` and `seller` references, `floor_micros`, `bid_micros`, `cap_micros`, `commission_bps`, `minimum_gain_bps` and `family_size`. Price is in millionths of USD. The grant must match the reservation, package revision, amount, commission and principal. After verification, call `intent --pin "$PIN"` with a JSON object containing `envelope` (the signed receipt), `grant`, `beneficiary` and `purpose` (operator references). It returns an unsigned `command` for owner review. Never transmit labels, notes, raw outputs, source files or the private key. An approved order needs sufficient prepaid coverage, independent acceptance and a separate signed redemption. A tie pays zero. No local command books revenue or initiates a transfer.
+The [agent instructions](https://tradesdata.github.io/capability-engines/llms-full.txt) include the zero-authority Blood WASM evaluator and the Node verifier. Both require the matching installed CLI and independently trusted signer fingerprint. The verifier recomputes the paired outcome and checks a zero shadow debit. Verification confers no purchase authority.
+
+## Commercial configuration
+
+Run `capability-engines credits` or call the no-argument `credits` tool. It returns one human URL. The default landing page waits for approval. Only prepaid, non-expiring service credits can cover engine orders. Never treat a visit or redirect as evidence of funds.
+
+To hand off one approved checkout, the operator can launch `credits` or `mcp` with `--issuers ./issuers.json --checkout ./approved.json` and the optional `cryptography` package installed. The private file contains `approval` (intent, proposal and admin proof) and `link` (checkout claim and collection proof). Pin files independently of agent text and scope them to the same trusted buyer workspace. Both Ed25519 signatures, amount, session and freshness must verify. Only the hosted Stripe URL, amount, checkout deadline and non-authority status leave the tool. The checkout deadline never expires the credits.
+
+`rails --issuers ./issuers.json` checks the shape of an operator-supplied public key map. It requires five distinct raw Ed25519 public keys encoded as 64 lowercase hex characters, one each for `admin`, `acceptance`, `collection`, `provider` and `reconciliation`. Do not put secret keys here. Valid pins alone establish neither identity nor funding. The CLI has no merchant credentials, payment dispatch or order submission capability.
+
+For a commercial evaluation, obtain the grant and agreed terms from the operator before testing. Supply `terms` in the private study with opaque 64-hex `buyer` and `seller` references, `floor_micros`, `bid_micros`, `cap_micros`, `commission_bps`, `minimum_gain_bps`, `reservation_bps` and `family_size`. The last two default to zero and one respectively. The buyer sets the opportunity cost in basis points before any inputs are exposed. Net improvement must strictly exceed `reservation_bps` and meet the separate minimum gain and family-wise evidence test. An exact match to the floor evicts at $0. Price is in millionths of USD. The grant must match the reservation, package revision, amount, commission and principal. After verification, call `intent --pin "$PIN"` with a JSON object containing `envelope` (the signed receipt), `grant`, `beneficiary` and `purpose` (operator references). It returns an unsigned `command` for owner review. Never transmit labels, notes, raw outputs, source files or the private key. An approved order needs sufficient prepaid coverage, independent acceptance and a separate signed redemption. A tie pays zero. No local command books revenue or initiates a transfer.
 
 ## Apply it
 
@@ -135,7 +145,7 @@ capability-engines business <<'JSON'
 JSON
 ```
 
-The complete executable examples in [test_portable.py](tests/test_portable.py) and [test_flow.py](tests/test_flow.py) cover the six operations, failures and rollback.
+The complete executable examples in [test_portable.py](tests/test_portable.py) and [test_flow.py](tests/test_flow.py) cover the six original operations, failures and rollback.
 
 ## Search an existing corpus
 

@@ -264,6 +264,30 @@ class Installed(unittest.TestCase):
         self.run_cli("adopt", "--pin", pin, stdin=trials.encode(tie["signed"]), code=2)
         self.run_cli("use", stdin=request, code=2)
 
+    def test_signed_opportunity_cost_boundary(self):
+        private = self.root / "holdout.json"
+        args = ("onboard", "--baseline", IMMEDIATE, "--study", private)
+        pin = self.run_cli("identity")["signer_sha256"]
+        for floor, expected, amount in (
+            (9999, "verified_lift", 200000),
+            (10000, "evicted", 0),
+        ):
+            data = study("threshold-" + str(floor))
+            data["terms"]["reservation_bps"] = floor
+            private.write_bytes(trials.encode(data))
+            row = self.run_cli(*args, stdin=b"checkpoint")["results"][0]
+            envelope = row["signed"]
+            verdict = self.run_cli(
+                "verify", "--pin", pin, stdin=trials.encode(envelope)
+            )
+            self.assertEqual(verdict["status"], expected)
+            self.assertEqual(verdict["amount_micros"], amount)
+            self.assertEqual(verdict["paid_micros"], 0)
+            self.assertFalse(verdict["authorized"])
+            self.assertEqual(envelope["payload"]["trial"]["result"]["gain_bps"], 10000)
+            envelope["payload"]["trial"]["quote"]["terms"]["reservation_bps"] = 0
+            self.run_cli("verify", "--pin", pin, stdin=trials.encode(envelope), code=2)
+
     def test_private_study_order_intent_and_reuse_guard(self):
         private = self.root / "holdout.json"
         private.write_bytes(trials.encode(study()))

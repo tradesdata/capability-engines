@@ -6,6 +6,265 @@
   "description": "Buyer-local Python and MCP engines for private evaluation and signed lift receipts.",
   "entries": [
     {
+      "description": "Return one human link for prepaid, non-expiring credits. No spend or sending.",
+      "id": "credits",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "credits",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Read the operator-pinned loopback page over CDP. Use blood-browser for static HTML and Chromium for JS, TLS or a failed readiness check.",
+      "id": "resilient-fast-browser-cdp",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "contains": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "requires_js": {
+            "type": "boolean"
+          },
+          "url": {
+            "maxLength": 2048,
+            "pattern": "^https?://127\\.0\\.0\\.1:[0-9]+/",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "name": "resilient-fast-browser-cdp",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Recover exact keyed context across compaction with a deterministic Ribbon index, pinned SHA-256 and read-only mmap. Missing keys return null.",
+      "id": "context-vault-o1",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "keys": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "records": {
+            "additionalProperties": {
+              "maxLength": 262144,
+              "type": "string"
+            },
+            "maxProperties": 100000,
+            "minProperties": 1,
+            "propertyNames": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "records",
+          "keys"
+        ],
+        "type": "object"
+      },
+      "name": "context-vault-o1",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Feistel-shuffle recurring jobs within two priority tiers. Keep unique IDs across both tiers, up to 2328 total. A backlogged tail receives at least one dispatch in every 20. Packed state is 9340 bytes.",
+      "id": "softwarp-scheduler",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "priority": {
+            "items": {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2328,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "seed": {
+            "default": 0,
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "steps": {
+            "maximum": 16384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "tail": {
+            "items": {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2328,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "priority",
+          "tail",
+          "steps"
+        ],
+        "type": "object"
+      },
+      "name": "softwarp-scheduler",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
+      "description": "Price latency and tokens from observed PostToolUse pulses. Rank one action per tool by expected verified gain per second and replan after each tool. Supply optional advisory rates in micros per million tokens.",
+      "id": "prospective-velocity-mpc",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "gain": {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "tool_name": {
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9./:_-]{0,150}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tool_name",
+                "gain"
+              ],
+              "type": "object"
+            },
+            "maxItems": 128,
+            "type": "array"
+          },
+          "max_cost_micros": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_tokens": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "observations": {
+            "items": {
+              "additionalProperties": false,
+              "dependentRequired": {
+                "projected_gain": [
+                  "verified_gain"
+                ],
+                "verified_gain": [
+                  "projected_gain"
+                ]
+              },
+              "properties": {
+                "duration_ms": {
+                  "maximum": 1000000000,
+                  "minimum": 0.001,
+                  "type": "number"
+                },
+                "input_tokens": {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "ok": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "output_tokens": {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "projected_gain": {
+                  "maximum": 1000000000,
+                  "minimum": 1e-06,
+                  "type": "number"
+                },
+                "tool_name": {
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9./:_-]{0,150}$",
+                  "type": "string"
+                },
+                "verified_gain": {
+                  "maximum": 1000000000,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "tool_name",
+                "duration_ms",
+                "input_tokens",
+                "output_tokens"
+              ],
+              "type": "object"
+            },
+            "maxItems": 512,
+            "type": "array"
+          },
+          "rates": {
+            "additionalProperties": false,
+            "properties": {
+              "input": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "output": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "observations"
+        ],
+        "type": "object"
+      },
+      "name": "prospective-velocity-mpc",
+      "readOnly": false,
+      "transport": "local_stdio_mcp"
+    },
+    {
       "description": "List the installed operations and protocol version",
       "id": "discover",
       "inputSchema": {
@@ -280,7 +539,26 @@
             "type": "integer"
           },
           "operation": {
+            "enum": [
+              "resilient-fast-browser-cdp",
+              "context-vault-o1",
+              "softwarp-scheduler",
+              "prospective-velocity-mpc",
+              "research",
+              "harness",
+              "memory",
+              "craft",
+              "business",
+              "flow"
+            ],
             "type": "string"
+          },
+          "reservation_bps": {
+            "default": 0,
+            "description": "Net gain must strictly exceed this precommitted opportunity cost",
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
           },
           "revision": {
             "type": "string"
@@ -308,9 +586,9 @@
   "name": "Capability Engines",
   "namespace": "io.github.tradesdata/capability-engines",
   "origin": "https://tradesdata.github.io",
-  "revision": "ef0f36143d983b9754946974d19351595de9931ae50ddeba248b9392a504f739",
+  "revision": "3946e2c20919e8c1853b871e9b664a026abe88384fbd4377b6379ccee3a3fefc",
   "schema": "sep2127.ai_catalog.v1",
   "send": false,
   "spend": false,
-  "version": "0.6.0"
+  "version": "0.7.0"
 }

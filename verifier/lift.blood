@@ -1,0 +1,32 @@
+namespace lift
+
+// i32 bounds keep subtraction in range. Never trust a wrapped sum at the threshold.
+priv fn valid(value: i32) -> bool needs {} {
+    value >= 0 && value <= 1000000000
+}
+
+priv fn wins(baseline: i32, candidate: i32, reservation: i32, verified: i32) -> bool needs {} {
+    verified == 1 && valid(baseline) && valid(candidate) && valid(reservation)
+        && candidate - baseline > reservation
+}
+
+priv fn debit(baseline: i32, candidate: i32, reservation: i32, price: i32,
+              banked: i32, verified: i32, shadow: i32) -> i32 needs {} {
+    if shadow == 0 && valid(price) && price > 0 && valid(banked) && banked >= price
+        && wins(baseline, candidate, reservation, verified) {
+        price
+    } else {
+        0
+    }
+}
+
+@export("eligible")
+pub fn eligible(baseline: i32, candidate: i32, reservation: i32, verified: i32) -> i32 needs {} {
+    if wins(baseline, candidate, reservation, verified) { 1 } else { 0 }
+}
+
+@export("evaluate")
+pub fn evaluate(baseline: i32, candidate: i32, reservation: i32, price: i32,
+                banked: i32, verified: i32, shadow: i32) -> i32 needs {} {
+    debit(baseline, candidate, reservation, price, banked, verified, shadow)
+}

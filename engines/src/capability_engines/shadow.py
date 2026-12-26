@@ -387,7 +387,13 @@ def candidate(packet):
             engine = Project(root)
             if op == "memory":
                 engine.run("memory", {"initialize": item["rules"]})
-            result[k] = engine.run(op, item["args"])
+            if op == "resilient-fast-browser-cdp":
+                # Shadow compares dispatch policy only. Never visit a holdout URL.
+                from .browser_cdp import route
+
+                result[k] = {"backend": route(item["args"])}
+            else:
+                result[k] = engine.run(op, item["args"])
     return result
 
 

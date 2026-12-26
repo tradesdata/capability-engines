@@ -1,0 +1,115 @@
+namespace lift
+
+@derive(Copy, Eq, Hash)
+priv struct Offer {
+    score: i32
+    floor: i32
+    price: i32
+    verified: i32
+    shadow: i32
+}
+
+@derive(Copy, Eq, Hash)
+priv enum Account {
+    Ready(i32)
+    Evaluated { before: i32, offer: Offer, keep: bool, charge: i32 }
+}
+
+@derive(Copy)
+priv enum Action { Prepay, Trial(Offer), Commit }
+
+@derive(Copy)
+priv struct Market {}
+
+impl verify.Model<Account, Action> for Market {
+    fn init(_m: Self, mut out: Vec<Account>) { out.push(.Ready(0)) }
+
+    fn actions(_m: Self, s: Account, mut out: Vec<Action>) {
+        match s {
+            .Ready(balance) => {
+                if balance < 2 { out.push(.Prepay) }
+                for score in [0i32, 1, 2, 3] {
+                    for floor in [-1i32, 0, 1] {
+                        for price in [-1i32, 0, 1, 2] {
+                            for verified in [0i32, 1] {
+                                for shadow in [0i32, 1] {
+                                    out.push(.Trial(Offer { score, floor, price, verified, shadow }))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .Evaluated { .. } => out.push(.Commit)
+        }
+    }
+
+    fn step(_m: Self, s: Account, action: Action) -> Option<Account> {
+        match s {
+            .Ready(n) => match action {
+                .Prepay => .Some(.Ready(n + 1))
+                .Trial(o) => .Some(.Evaluated {
+                    before: n, offer: o, keep: wins(1, o.score, o.floor, o.verified)
+                    charge: debit(1, o.score, o.floor, o.price, n, o.verified, o.shadow)
+                })
+                .Commit => .None
+            }
+            .Evaluated { before, charge, .. } => .Some(.Ready(before - charge))
+        }
+    }
+
+    fn check(_m: Self, s: Account, mut broken: Vec<verify.FailureId>) {
+        match s {
+            .Ready(n) => {
+                if n < 0 || n > 2 {
+                    broken.push(verify.FailureId.invariant("balance", .Custom("unfunded")))
+                }
+            }
+            .Evaluated { before, offer: o, keep, charge } => {
+                let win = o.verified == 1 && o.floor >= 0 && o.score > 1 + o.floor
+                if keep != win || (!win && charge != 0) {
+                    broken.push(verify.FailureId.invariant("lift", .Custom("false_winner")))
+                }
+                if charge < 0 || charge > before {
+                    broken.push(verify.FailureId.invariant("funding", .Custom("credit_exposure")))
+                }
+                let paid = win && o.shadow == 0 && o.price > 0 && o.price <= before
+                let amount = if paid { o.price } else { 0 }
+                if amount != charge {
+                    broken.push(verify.FailureId.invariant("pricing", .Custom("wrong_amount")))
+                }
+            }
+        }
+    }
+}
+
+test "verify.spec proves eviction, non-negative pricing and prepayment across repeat transactions" {
+    let spec = verify.spec<Market, Account, Action>(Market {})
+    let graph = spec.explore(.{ deadlock: true })
+    assert graph.is_exhausted()
+    assert graph.states_len() == 579
+    assert graph.generated_edges() == 1154
+}
+
+test "zero-authority trial survives deterministic receipt round trip" {
+    provide { std.sys.Clock.Fixed, std.sys.MemFs } {
+        let at = std.sys.Clock.now()
+        let keep = eligible(7, 9, 1, 1)
+        let amount = evaluate(7, 9, 1, 2, 3, 1, 1)
+        std.sys.Fs.write_atomic("/trial", "$at,$keep,$amount")?
+        assert std.sys.Fs.read_text("/trial")? == "0,1,0"
+        assert evaluate(7, 9, 1, 2, 3, 1, 0) == 2
+    }
+}
+
+test "invalid data and threshold boundaries fail closed" {
+    assert evaluate(7, 7, 0, 1, 1, 1, 0) == 0
+    assert evaluate(8, 7, 0, 1, 1, 1, 0) == 0
+    assert evaluate(7, 8, 1, 1, 1, 1, 0) == 0
+    assert evaluate(0, 1000000000, 0, 1000000000, 1000000000, 1, 0) == 1000000000
+    assert eligible(std.i32.MIN, std.i32.MAX, std.i32.MIN, 1) == 0
+    assert eligible(1000000000, 1, 1000000000, 1) == 0
+    assert eligible(0, 1000000001, 0, 1) == 0
+    assert evaluate(0, 1, 0, 1, 1, 2, 0) == 0
+    assert evaluate(0, 1, 0, 1, 1, 1, 2) == 0
+}

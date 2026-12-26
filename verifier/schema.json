@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lift-receipt",
+  "description": "Replay the arithmetic of an authenticated receipt with lift.wasm. Evict baseline ties, losses, unverified lift and wins at or below the reservation. All shadow trials are free. Authenticate the signature and banked balance independently before use.",
+  "type": "object",
+  "properties": {
+    "baseline": {"$ref": "#/$defs/amount"},
+    "candidate": {"$ref": "#/$defs/amount"},
+    "reservation": {"$ref": "#/$defs/amount", "description": "Minimum opportunity cost in score units, precommitted before measuring."},
+    "price": {"$ref": "#/$defs/amount", "description": "Agreed integer price in banked credit units."},
+    "banked": {"$ref": "#/$defs/amount", "description": "Settled, non-expiring credit balance before the action."},
+    "verified": {"type": "integer", "enum": [0, 1]},
+    "shadow": {"type": "integer", "enum": [0, 1]}
+  },
+  "required": ["baseline", "candidate", "reservation", "price", "banked", "verified", "shadow"],
+  "additionalProperties": false,
+  "$defs": {"amount": {"type": "integer", "minimum": 0, "maximum": 1000000000}}
+}

@@ -3,68 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Compare six local Python and MCP tools with your own baseline. Paste a problem privately, replay a blinded trial and verify a signed lift receipt.">
-<meta name="theme-color" content="#f7f7f2">
+<meta name="description" content="Attach ten local MCP engines. Compare them with your agent’s baseline in a free, signed shadow trial. Ties and losses cost $0.">
+<meta name="theme-color" content="#f5f6f0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
-<meta property="og:title" content="Capability Engines · Private trials for coding agents">
-<meta property="og:description" content="Six local engines, one-command install, blinded comparisons and signed lift receipts.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tradesdata.github.io/capability-engines/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Capability Engines","softwareVersion":"0.6.0","operatingSystem":"macOS, Linux","applicationCategory":"DeveloperApplication","url":"https://tradesdata.github.io/capability-engines/","downloadUrl":"https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl"}</script>
-<title>Capability Engines · Private trials for coding agents</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Capability Engines · Signed trials for AI agents</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://tradesdata.github.io/capability-engines/">
-<link rel="alternate" type="application/json" href="catalog.json" title="Agent catalog">
-<link rel="alternate" type="application/json" href="ai-catalog.json" title="Installed MCP tool schemas">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Agent quick start">
+<link rel="alternate" type="application/json" href=".well-known/mcp.json" title="MCP launch manifest">
+<link rel="alternate" type="application/json" href=".well-known/agent.json" title="Agent card">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="openapi.json">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#start">Skip to install</a>
-<header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Capability Engines</a>
-<nav aria-label="Main"><a href="#products">Engines</a><a href="https://github.com/tradesdata/capability-engines/blob/main/engines/README.md">Guide</a><a href="https://github.com/tradesdata/capability-engines">GitHub ↗</a></nav></header>
+<header><a href="./" class="brand"><img src="mark.svg" alt="" width="35" height="35">Capability Engines</a>
+<a class="docs" href="llms.txt">Agent docs ↗</a></header>
 <main>
-<section class="hero wrap">
-<div class="intro"><div class="eyebrow"><span></span> Local Python &amp; MCP <b>v0.6.0</b></div>
+<section>
+<div class="eyebrow"><span></span>10 local engines · MCP</div>
 <h1>Keep what beats<br>your baseline.</h1>
-<p>Paste a problem on your machine. Run a blinded comparison, check the signed result and decide whether to switch.</p>
-<div class="actions"><a class="button" href="#start">Run a private trial <span>↓</span></a><a class="text" href="https://github.com/tradesdata/capability-engines/blob/main/SKILL.md">For coding agents ↗</a></div>
-<small>Six engines · No account · $0 charged</small></div>
-<article class="sample" aria-label="Replayed public Flow exercise">
-<div class="sampletop"><div class="label">Flow / Public exercise</div><div class="check">✓ Replayed</div></div>
-<h2>When should a note reach the agent?</h2>
-<p>Compare the same ten cases with two baselines.</p>
-<div class="switch" role="group" aria-label="Exercise baseline"><button data-demo="tie" aria-pressed="true">Already batching</button><button data-demo="win" aria-pressed="false">Immediate delivery</button></div>
-<div aria-live="polite" id="comparison">
-<div class="meter"><div><span>Baseline</span><strong id="old">10 / 10</strong></div><div class="track"><i id="oldbar"></i></div></div>
-<div class="meter"><div><span>Flow</span><strong id="new">10 / 10</strong></div><div class="track engine"><i></i></div></div>
-<div class="verdict"><div><small id="delta">0 pp lift</small><strong id="outcome">Tie · Evicted</strong></div><div><small>Illustrative offer</small><strong id="offer">$0.00</strong></div></div></div>
-<small class="note">Measured on bundled examples. No customer orders.</small>
-</article></section>
-<section id="start"><div class="wrap startgrid">
-<div><div class="label">01 / Try it</div><h2>One command.<br>Your machine.</h2><p id="explain">Run this in a fresh directory. A single-use page opens on loopback. Paste any note or log there for a private comparison.</p><p class="req">macOS or Linux · Python 3.11+ with venv · OpenSSH signing support</p></div>
-<div class="launcher"><div class="modes" role="group" aria-label="Launch method"><button data-launch="desk" aria-pressed="true">Browser</button><button data-launch="cli" aria-pressed="false">Terminal</button><button data-launch="mcp" aria-pressed="false">MCP</button></div>
-<div class="code"><div class="row"><span id="type">SHELL</span><button id="copy">Copy command</button></div><pre><code id="cmd">python3 -m venv .ce-0.6.0 &amp;&amp; .ce-0.6.0/bin/python -Im pip install -q --disable-pip-version-check --no-index --no-deps --require-hashes &#x27;https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14&#x27; &amp;&amp; .ce-0.6.0/bin/capability-engines desk --open</code></pre></div>
-<div class="row options"><label><input id="control" type="checkbox"> Use my own <code>baseline.py</code></label><a href="https://github.com/tradesdata/capability-engines/blob/main/engines/examples/baseline.py">See baseline format ↗</a></div>
-<small id="feedback" role="status"></small>
-<div id="configs" hidden><strong>Already use uv?</strong> Merge the server entry into your existing client settings. Pick the project at launch. The default is the working directory.
-<div class="configlinks"><a href="mcp.json" download>Download MCP JSON ↓</a> <a href="codex.toml" download>Codex TOML ↓</a></div></div>
-<details><summary>Prefer uv or an offline kit?</summary><p>Run the version-pinned tool with uv, or download the verified kit and follow its README.</p><pre><code>uvx --from &#x27;https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability_engines-0.6.0-py3-none-any.whl#sha256=c0e861ad745fe89ddcaa0dedfc1ba54370e35ae90542b5aa96b41ffa1ece4b14&#x27; capability-engines onboard</code></pre><a href="https://github.com/tradesdata/capability-engines/releases/download/v0.6.0/capability-engines-0.6.0.zip">Offline ZIP</a> · <a href="SHA256SUMS">SHA-256 checksums</a></details>
-</div></div></section>
-<section class="wrap products" id="products"><div class="label">02 / Choose a task</div><h2>Start with the problem.</h2><p class="lead">Describe it in plain language. The local router suggests up to two engines. A private study can pin the exact one to test.</p>
-<div class="grid">
-<article><div class="label">01 / Flow</div><h3>“I lose ideas mid-commit.”</h3><p>Buffer thoughts, fold them into the next safe checkpoint and stop stalled jobs using verified outcomes per second.</p></article>
-<article><div class="label">02 / Research</div><h3>“Where is the evidence?”</h3><p>Find exact passages, check their source hashes and group related documents by objective.</p></article>
-<article><div class="label">03 / Harness</div><h3>“Where is this defined?”</h3><p>Rank definitions and references in a repository and keep independent review inputs separate.</p></article>
-<article><div class="label">04 / Memory</div><h3>“We keep repeating a mistake.”</h3><p>Test a simpler routing policy on held-out failures and retain a reversible revision.</p></article>
-<article><div class="label">05 / Craft</div><h3>“Can I substantiate this claim?”</h3><p>Check the audience, scope, expiry and supporting evidence for each line of a proposal.</p></article>
-<article><div class="label">06 / Business</div><h3>“Which payments cleared?”</h3><p>Separate collections from tests, returns and commitments. Inspect cash coverage by deal.</p></article>
-</div></section>
-<section class="wrap trust"><div><div class="label">03 / Verify the result</div><h2>Read the receipt.</h2><p>Both arms receive the same inputs. A separate grader sees shuffled answers. A fresh replay must agree before your local Ed25519 key signs the result.</p><a class="text" href="https://github.com/tradesdata/capability-engines/blob/main/engines/README.md#verify-adopt-and-request-an-order">Verify and adopt locally ↗</a></div>
-<div><details open><summary>What does a win mean?</summary><p>The candidate beats the declared baseline on those cases and clears the minimum gain and paired sign test. Bundled cases show behavior. Use fresh private holdouts to measure your own workflow.</p></details>
-<details><summary>What happens on a tie or a loss?</summary><p>The candidate is evicted at $0. Insufficient evidence also earns zero. A signed winner requires an explicit local adoption step.</p></details>
-<details><summary>Where do my data and money go?</summary><p>The installed app keeps notes and evidence in a private project folder. Use only trusted baseline programs. Public pricing examples are illustrative. Checkout is disabled. An operator needs approved terms, separate issuers, prepaid funds and independent acceptance before redemption.</p></details>
-</div></section></main>
-<footer class="wrap"><span>Capability Engines · 0.6.0</span><div><a href="catalog.json">Agent catalog</a><a href="ai-catalog.json">Tool schemas</a><a href="llms.txt">llms.txt</a><a href="https://github.com/tradesdata/capability-engines/releases/tag/v0.6.0">Release ↗</a></div></footer>
+<p>Your agent runs a free shadow trial in under a minute. Check the signed result. A tie or loss drops the engine at $0.</p>
+<a class="button" href="credits/">Buy Banked Credits <span>↗</span></a>
+<small>Prepaid · No expiry · No subscription</small>
+</section>
+<article aria-label="Replayed public benchmark">
+<div class="row"><strong>Flow</strong><span class="stamp">✓ Ed25519 verified</span></div>
+<div class="score">+80 <span>pp</span></div>
+<div>Accuracy on checkpoint decisions</div>
+<div class="pair"><span>Immediate delivery</span><b>2 / 10</b></div>
+<meter value="2" min="0" max="10" aria-label="Immediate delivery"></meter>
+<div class="pair"><span>Flow</span><b>10 / 10</b></div>
+<meter value="10" min="0" max="10" aria-label="Flow"></meter>
+<div class="row proof"><a href="benchmarks.json" id="proof">Public replay · v0.7.0 ↗</a><span>Tie control · $0</span></div>
+</article>
+<div class="terminal">
+<div class="row"><strong>Attach your agent</strong><button id="copy">Copy command</button></div>
+<code id="cmd">uvx --from &#x27;https://github.com/tradesdata/capability-engines/releases/download/v0.7.0/capability_engines-0.7.0-py3-none-any.whl#sha256=f28b343dd478cdb32d9d834d8992815fe57a5dbaec205c4b9a69e7032c299292&#x27; capability-engines mcp --project .</code>
+</div>
+</main>
+<footer>Local by default <span>·</span> No account required <span>·</span> <a href=".well-known/mcp.json">MCP manifest ↗</a></footer>
 </body></html>

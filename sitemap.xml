@@ -1,1 +1,13 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://tradesdata.github.io/capability-engines/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tradesdata.github.io/capability-engines/</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/credits/</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/llms.txt</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/llms-full.txt</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/catalog.json</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/ai-catalog.json</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/SKILL.md</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/.well-known/mcp.json</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/.well-known/agent.json</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/benchmarks.json</loc></url>
+  <url><loc>https://tradesdata.github.io/capability-engines/openapi.json</loc></url>
+</urlset>
